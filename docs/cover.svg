@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 326" width="1100" height="326">
+<rect width="1100" height="326" rx="28" fill="#052f49"/>
+<g font-family="system-ui,sans-serif" font-weight="bold">
+<text x="56" y="76" font-size="22" fill="#71ebe4" letter-spacing="4">DOUYIN STUDIO  /  AGENT SKILL</text>
+<text x="52" y="171" font-size="64" fill="#fff">抖音小站创作工坊</text>
+<text x="56" y="242" font-size="29" fill="#ffda70">从一个动作，做出第一份可玩原型</text></g>
+<g transform="translate(682 43)"><rect width="360" height="232" rx="22" fill="#84d8ec"/><circle cx="262" cy="72" r="49" fill="#fff4a9"/>
+<path fill="#fff" d="M22 65Q17 43 48 45Q66 6 91 43Q125 38 121 65Z"/>
+<path fill="#1d9f9c" d="M0 149Q65 127 139 150T360 150V220H0"/>
+<g id="ship"><path d="M174 41V166" stroke="#08486d" stroke-width="7"/>
+<path fill="#fff" d="M163 45L80 144H163Z"/><path fill="#ff7059" d="M186 65V144H254Q233 90 186 65"/>
+<path fill="#ffcc53" d="M64 156H282L244 195H102Z"/></g>
+<path fill="#75eff1" d="M0 185Q40 163 88 185T180 185T270 185T360 185V232H0"/></g></svg>

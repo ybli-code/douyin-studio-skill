@@ -1,0 +1,4 @@
+interface:
+  display_name: "抖音小站创作工坊"
+  short_description: "从安装和创意设计到开发验证，制作可试玩的抖音小站互动内容"
+  default_prompt: "使用 $douyin-studio 从一个想法开始制作抖音小站。"

@@ -1,0 +1,61 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>夏日海岛 · 定格练习</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#092944;color:#073959;font:bold 18px system-ui;display:grid;place-items:center;min-height:100dvh}
+main{width:min(100vw,470px);background:linear-gradient(#6ae1ff,#fff2ba 43%,#0bc7cb 43%,#108fc2);min-height:100dvh;text-align:center;padding:3vh min(6vw,28px);display:grid;align-content:space-evenly;gap:10px}
+h1{font-size:clamp(28px,8vw,40px);margin:0;overflow-wrap:anywhere}
+svg{display:block;width:100%;max-height:33dvh}output{background:#004267;color:#fff;padding:12px;border-radius:20px}
+.track{background:#074673;height:52px;border-radius:30px;position:relative;border:4px solid white;overflow:hidden}
+#zone{position:absolute;inset-block:0;width:24%;background:repeating-linear-gradient(120deg,#ffbe41 0 9px,#ffd464 9px 18px)}
+#dot{position:absolute;top:50%;width:26px;height:26px;background:#ff5549;border-radius:50%;border:4px solid white;transform:translate(-50%,-50%)}
+button{border:none;border-radius:22px;font:inherit;font-size:24px;padding:18px;background:#ffdf67;box-shadow:0 6px #f98441;color:#52272c;touch-action:manipulation}
+</style>
+<main><div>夏日海岛　 /　 <span id="round"></span></div><h1>红珠落在金带上</h1>
+<svg viewBox="0 0 360 232" aria-label="一只浮在浪花上的小帆船"><circle cx="262" cy="72" r="49" fill="#fff4a9"/>
+<path fill="#fff" d="M22 65Q17 43 48 45Q66 6 91 43Q125 38 121 65Z"/>
+<path fill="#1d9f9c" d="M0 149Q65 127 139 150T360 150V220H0"/>
+<g id="ship"><path d="M174 41V166" stroke="#08486d" stroke-width="7"/>
+<path fill="#fff" d="M163 45L80 144H163Z"/><path fill="#ff7059" d="M186 65V144H254Q233 90 186 65"/>
+<path fill="#ffcc53" d="M64 156H282L244 195H102Z"/></g>
+<path fill="#75eff1" d="M0 185Q40 163 88 185T180 185T270 185T360 185V232H0"/></svg>
+<output aria-live="polite">看准时机，点下方按钮</output>
+<div class="track"><div id="zone"></div><div id="dot"></div></div>
+<button>定格</button></main>
+<script>
+const get=s=>document.querySelector(s), targets=[.5,.68,.32,.57,.43]
+let phase=0, n=0, hits=0, last=0, x=.05, lock=0
+function sync(){
+ get('#round').textContent=Math.min(5,n+1)+' / 5'
+ get('#zone').style.left=(targets[Math.min(4,n)]-.12)*100+'%'
+}
+function frame(t){
+ if(!document.hidden && n<5 && t>lock){
+  phase+=Math.min(50,t-last)*(.0028+n*.00042)
+  x=.5-.45*Math.cos(phase)
+  get('#dot').style.left=x*100+'%'
+  get('#ship').setAttribute('transform','translate(0 '+Math.sin(phase)*6+')')
+ }
+ last=t
+ requestAnimationFrame(frame)
+}
+get('button').onclick=()=>{
+ const t=performance.now()
+ if(t<lock)return
+ lock=t+420
+ if(n===5){
+  n=hits=phase=0
+  get('output').textContent='新一轮，试试五连中'
+  get('button').textContent='定格'
+ }else{
+  const d=x-targets[n++], hit=Math.abs(d)<=.12
+  if(hit)hits++
+  const msg=hit?'命中！':(d<0?'偏左':'偏右')+' '+Math.round(Math.abs(d)*100)+'%'
+  get('output').textContent=msg+'　'+(n===5?'最终得分 ':'已命中 ')+hits+' / 5'
+  if(n===5)get('button').textContent='再来一轮'
+ }
+ sync()
+}
+sync()
+requestAnimationFrame(frame)
+</script></html>
