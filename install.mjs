@@ -1,4 +1,4 @@
-import {cpSync,existsSync,mkdirSync} from 'node:fs'
+import {copyFileSync,existsSync,mkdirSync,constants} from 'node:fs'
 import {homedir} from 'node:os'
 import {join} from 'node:path'
 const root=join(process.env.CODEX_HOME||join(homedir(),'.codex'),'skills')
@@ -8,6 +8,12 @@ if(existsSync(target)) {
   process.exitCode=1
 } else {
   mkdirSync(root,{recursive:true})
-  cpSync(new URL('./skills/douyin-studio',import.meta.url),target,{recursive:true,force:false,errorOnExist:true})
+  mkdirSync(target)
+  for(const folder of ['agents','assets','references','scripts']) mkdirSync(join(target,folder))
+  for(const file of ['SKILL.md','agents/openai.yaml','assets/timing.html','references/design.md','references/platform.md','scripts/studio.mjs']){
+    const src=new URL('./skills/douyin-studio/'+file,import.meta.url)
+    copyFileSync(src,join(target,file),constants.COPYFILE_EXCL)
+  }
   console.log('已安装到',target,'。重启 Codex 后使用 $douyin-studio')
 }
+

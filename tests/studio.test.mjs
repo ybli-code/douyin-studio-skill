@@ -24,3 +24,13 @@ test('创建中文路径，转义标题，拒绝覆盖',t=>{
  assert.doesNotMatch(html(),/另一个/)
 })
 test('无效参数返回用法',()=>assert.equal(run('start').status,2))
+test('隔离安装、运行和重复安装保护',t=>{
+ const root=mkdtempSync(join(tmpdir(),'studio-install-'))
+ t.after(()=>rmSync(root,{recursive:true,force:true}))
+ const install=()=>spawnSync(process.execPath,[fileURLToPath(new URL('../install.mjs',import.meta.url))],{env:{...process.env,CODEX_HOME:root}})
+ assert.equal(install().status,0)
+ const skill=join(root,'skills','douyin-studio')
+ assert.match(readFileSync(join(skill,'SKILL.md'),'utf8'),/name: douyin-studio/)
+ assert.equal(spawnSync(process.execPath,[join(skill,'scripts','studio.mjs'),'start',join(root,'demo')]).status,0)
+ assert.equal(install().status,1)
+})
